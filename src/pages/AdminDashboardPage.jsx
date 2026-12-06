@@ -7,12 +7,12 @@ import {
 } from 'lucide-react';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import BookingTimeline from '../components/BookingTimeline.jsx';
-import { useSocket } from '../context/SocketContext.jsx';
+import { useRealtime } from '../context/RealtimeContext.jsx';
 import { BOOKING_STATUSES } from '../utils/constants.js';
 import api from '../services/api.js';
 
 export default function AdminDashboardPage() {
-  const { subscribeBookingUpdates } = useSocket();
+  const { subscribeBookingUpdates } = useRealtime();
   const [activeTab, setActiveTab] = useState('bookings'); // 'bookings' | 'providers'
 
   const [bookings, setBookings] = useState([]);

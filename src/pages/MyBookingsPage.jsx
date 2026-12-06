@@ -12,12 +12,12 @@ import { Link, useSearchParams } from 'react-router-dom';
 import BookingTimeline from '../components/BookingTimeline.jsx';
 import WalletReceiptModal from '../components/WalletReceiptModal.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useSocket } from '../context/SocketContext.jsx';
+import { useRealtime } from '../context/RealtimeContext.jsx';
 import api from '../services/api.js';
 
 export default function MyBookingsPage() {
   const { user, updateWalletBalance } = useAuth();
-  const { isConnected, subscribeBookingUpdates } = useSocket();
+  const { isPolling, subscribeBookingUpdates } = useRealtime();
   const [searchParams] = useSearchParams();
   const highlightedTracking = searchParams.get('highlight') || '';
 
@@ -57,7 +57,7 @@ export default function MyBookingsPage() {
     loadData();
   }, [loadData]);
 
-  // Live Socket.IO updates for booking statuses
+  // Live booking status updates are delivered by adaptive polling.
   useEffect(() => {
     return subscribeBookingUpdates((updatedBooking) => {
       setBookings((prev) => {
@@ -163,10 +163,10 @@ export default function MyBookingsPage() {
             <span className="inline-flex items-center gap-1.5 font-medium text-stone-700">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isConnected ? 'bg-green-600' : 'bg-amber-600'
+                  isPolling ? 'bg-green-600' : 'bg-amber-600'
                 }`}
               />
-              {isConnected ? 'Live Socket Connected' : 'Connecting...'}
+              {isPolling ? 'Polling active' : 'Reconnecting...'}
             </span>
           </p>
         </div>

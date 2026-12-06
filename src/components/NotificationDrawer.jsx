@@ -1,8 +1,8 @@
 import { Bell, Check, CheckCheck, X } from 'lucide-react';
-import { useSocket } from '../context/SocketContext.jsx';
+import { useRealtime } from '../context/RealtimeContext.jsx';
 
 export default function NotificationDrawer({ open, onClose }) {
-  const { notifications, unreadCount, isConnected, markAsRead, markAllAsRead } = useSocket();
+  const { notifications, unreadCount, isPolling, markAsRead, markAllAsRead } = useRealtime();
 
   if (!open) return null;
 
@@ -20,10 +20,10 @@ export default function NotificationDrawer({ open, onClose }) {
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    isConnected ? 'bg-green-600' : 'bg-amber-600'
+                    isPolling ? 'bg-green-600' : 'bg-amber-600'
                   }`}
                 />
-                {isConnected ? 'Live updates connected' : 'Reconnecting'}
+                {isPolling ? 'Polling active' : 'Reconnecting'}
               </span>
             </p>
           </div>
@@ -55,7 +55,7 @@ export default function NotificationDrawer({ open, onClose }) {
               <Bell className="h-8 w-8 text-stone-300 mb-3" />
               <p className="text-sm font-medium text-stone-700">No notifications yet</p>
               <p className="mt-1 text-xs text-stone-500 max-w-xs">
-                Real-time booking status updates, provider alerts, and Sahulat Wallet receipts will appear here.
+                Booking status updates, provider alerts, and Sahulat Wallet receipts appear here.
               </p>
             </div>
           ) : (

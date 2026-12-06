@@ -2,12 +2,12 @@ import { Bell, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useSocket } from '../context/SocketContext.jsx';
+import { useRealtime } from '../context/RealtimeContext.jsx';
 import NotificationDrawer from './NotificationDrawer.jsx';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
-  const { unreadCount, liveToast, dismissToast } = useSocket();
+  const { unreadCount, liveToast, dismissToast } = useRealtime();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -159,7 +159,7 @@ export default function Navbar() {
         )}
       </header>
 
-      {/* Real-time Socket.IO Toast Alert */}
+      {/* Realtime toast alerts */}
       {liveToast && (
         <div
           role="status"

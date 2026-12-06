@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
-import { SocketProvider } from "./context/SocketContext.jsx";
+import { RealtimeProvider } from "./context/RealtimeContext.jsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import BookServicePage from "./pages/BookServicePage.jsx";
@@ -14,7 +14,7 @@ import VerifiedProvidersPage from "./pages/VerifiedProvidersPage.jsx";
 export default function App() {
   return (
     <AuthProvider>
-      <SocketProvider>
+      <RealtimeProvider>
         <BrowserRouter>
           <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-900">
             <Navbar />
@@ -62,7 +62,7 @@ export default function App() {
             </footer>
           </div>
         </BrowserRouter>
-      </SocketProvider>
+      </RealtimeProvider>
     </AuthProvider>
   );
 }

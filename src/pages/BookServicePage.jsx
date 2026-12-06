@@ -304,7 +304,7 @@ export default function BookServicePage() {
           <div className="mt-5 space-y-2 border-t border-stone-200 pt-4 text-xs text-stone-600">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-stone-900 shrink-0" />
-              <span>Verified professionals &amp; live Socket.IO updates</span>
+              <span>Verified professionals &amp; live booking updates</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-stone-900 shrink-0" />

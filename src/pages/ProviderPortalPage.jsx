@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import BookingTimeline from '../components/BookingTimeline.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useSocket } from '../context/SocketContext.jsx';
+import { useRealtime } from '../context/RealtimeContext.jsx';
 import { PAKISTAN_CITIES, SERVICE_CATEGORIES } from '../data/servicesCatalog.js';
 import api from '../services/api.js';
 
@@ -24,7 +24,7 @@ const NEXT_PROVIDER_ACTION = {
 
 export default function ProviderPortalPage() {
   const { user, setProviderProfile } = useAuth();
-  const { isConnected, subscribeNewJobs, subscribeBookingUpdates } = useSocket();
+  const { isPolling, subscribeNewJobs, subscribeBookingUpdates } = useRealtime();
 
   const [profile, setProfile] = useState(null);
   const [jobs, setJobs] = useState([]);
@@ -78,7 +78,7 @@ export default function ProviderPortalPage() {
     loadProviderWorkspace();
   }, [loadProviderWorkspace]);
 
-  // Real-time Socket.IO alerts for new jobs & booking transitions
+  // Poll for new jobs and booking transitions.
   useEffect(() => {
     const unsubNew = subscribeNewJobs((newJob) => {
       setJobs((prev) => {
@@ -179,10 +179,10 @@ export default function ProviderPortalPage() {
             <span className="inline-flex items-center gap-1.5 font-medium text-stone-700">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isConnected ? 'bg-green-600' : 'bg-amber-600'
+                  isPolling ? 'bg-green-600' : 'bg-amber-600'
                 }`}
               />
-              {isConnected ? 'Job Alerts Live' : 'Connecting...'}
+              {isPolling ? 'Job alerts polling' : 'Reconnecting...'}
             </span>
           </p>
         </div>
@@ -413,7 +413,7 @@ export default function ProviderPortalPage() {
             <div className="rounded-xl border border-stone-200 bg-white p-12 text-center">
               <p className="text-sm font-semibold text-stone-800">No jobs in queue yet</p>
               <p className="mt-1 text-xs text-stone-500">
-                New customer service bookings will appear here instantly via Socket.IO.
+                New customer service bookings will appear here automatically.
               </p>
             </div>
           ) : (
